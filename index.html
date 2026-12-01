@@ -2772,6 +2772,12 @@ ul.ffd-facts{border-radius:12px;overflow:hidden}
 /* ===== Launch prices, Standard & Premium meals ===== */
 .ffp-was{font-size:.5em;font-weight:500;text-decoration:line-through;opacity:.65;margin-right:.6rem;white-space:nowrap}
 #standard-meals,#premium-meals{scroll-margin-top:88px}
+/* ===== Discount emphasis ===== */
+.ffp-was{font-size:.46em;font-weight:500;opacity:.7;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#C0392B}
+.ffp-price>span:not(.fft-from){font-size:1.12em;font-weight:800;color:#D4AF77;letter-spacing:-.01em;text-shadow:0 0 18px rgba(212,175,119,.28)}
+.ffm-was{text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#C0392B;opacity:.65}
+.ffm-now{font-weight:800;font-size:1.12rem;color:#D4AF77}
+
 .ffm-intro{margin-bottom:1.75rem}
 .ffm-grid{display:grid;grid-template-columns:1fr;gap:1rem;align-items:start}
 @media(min-width:768px){.ffm-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}}
@@ -3153,10 +3159,10 @@ function ffUsePackages() {
   return [st, () => ffRefresh(true)];
 }
 
-const FF_LAUNCH = { "OWAMBE DELUXE": [400000, 380000], "OWAMBE PRESTIGE": [790000, 750000], "OWAMBE SUPREME": [1560000, 1480000] };
+const FF_LAUNCH = { "OWAMBE DELUXE": [450000, 430000], "OWAMBE PRESTIGE": [900000, 850000], "OWAMBE SUPREME": [1800000, 1680000] };
 function ffLaunch(p) { const k = FF_LAUNCH[String(p && p.name || "").trim().toUpperCase()]; return k ? { ...p, price: k[1], orig_price: k[0] } : p; }
 function ffPriceNode(p, price) { return p && p.orig_price ? [FFH("s", { key: "w", className: "ffp-was", "aria-label": "Original price " + ffNaira(p.orig_price) }, ffNaira(p.orig_price)), FFH("span", { key: "n" }, ffNaira(price))] : ffNaira(price); }
-const FF_FALLBACK = [{"name": "OWAMBE DELUXE", "category": "Packages", "guest_capacity": 50, "price": 350000, "service_charge_percent": 10, "logistics": "Location-based", "available": true, "image_url": null, "description": "This package is designed for a not-so-large gathering with a slim budget while still providing guests with a good culinary experience.", "inclusions": {"starter": ["Option A: F&F's Triple Fry Delight (Dundu, Dodo, Fish fillets)", "Option B: Dundu, Dodo, Pepper"], "main_meals": ["50 plates of F&F Jollof Rice and Fried Rice, with one chicken per plate"], "desserts": ["50 mini bowls of Fruit Salad"]}, "id": "ff-fallback-1"}, {"name": "OWAMBE PRESTIGE", "category": "Packages", "guest_capacity": 100, "price": 690000, "service_charge_percent": 10, "logistics": "Location-based", "available": true, "image_url": null, "description": null, "inclusions": {"starter": ["Option A: F&F's Triple Fry Delight (Dundu, Dodo, Fish fillets)", "Option B: Dundu, Dodo, Pepper Snail"], "main_meals": ["70 plates of F&F Jollof Rice and Fried Rice, with one chicken per plate", "30 plates of Semolina and Egusi, served with chicken or fried fish"], "desserts": ["50 mini bowls of Fruit Salad", "50 Banana Cakes", "Akrunch"]}, "id": "ff-fallback-2"}, {"name": "OWAMBE SUPREME", "category": "Packages", "guest_capacity": 200, "price": 1375000, "service_charge_percent": 10, "logistics": "Location-based", "available": true, "image_url": null, "description": null, "inclusions": {"starter": ["50 cups of Small Chops, consisting of: Puff-puff, Samosa, Spring rolls, Roasted chicken"], "main_meals": ["100 plates of F&F Jollof Rice and Fried Rice, with one chicken per plate", "50 plates of Semolina and Egusi, with one chicken or fish", "50 portions of Yam Porridge with vegetable sauce and one chicken or fish"], "desserts": ["100 mini bowls of Fruit Salad", "50 Banana Cakes", "50 Akrunch"]}, "id": "ff-fallback-3"}];
+const FF_FALLBACK = [{"name": "OWAMBE DELUXE", "category": "Packages", "guest_capacity": 50, "price": 430000, "service_charge_percent": 0, "logistics": "Location-based", "available": true, "image_url": null, "description": "This package is designed for a not-so-large gathering with a slim budget while still providing guests with a good culinary experience.", "inclusions": {"starter": ["Option A: F&F's Triple Fry Delight (Dundu, Dodo, Fish fillets)", "Option B: Dundu, Dodo, Pepper"], "main_meals": ["50 plates of F&F Jollof Rice and Fried Rice, with one chicken per plate"], "desserts": ["50 mini bowls of Fruit Salad"]}, "id": "ff-fallback-1"}, {"name": "OWAMBE PRESTIGE", "category": "Packages", "guest_capacity": 100, "price": 850000, "service_charge_percent": 0, "logistics": "Location-based", "available": true, "image_url": null, "description": null, "inclusions": {"starter": ["Option A: F&F's Triple Fry Delight (Dundu, Dodo, Fish fillets)", "Option B: Dundu, Dodo, Pepper Snail"], "main_meals": ["70 plates of F&F Jollof Rice and Fried Rice, with one chicken per plate", "30 plates of Semolina and Egusi, served with chicken or fried fish"], "desserts": ["50 mini bowls of Fruit Salad", "50 Banana Cakes", "Akrunch"]}, "id": "ff-fallback-2"}, {"name": "OWAMBE SUPREME", "category": "Packages", "guest_capacity": 200, "price": 1680000, "service_charge_percent": 0, "logistics": "Location-based", "available": true, "image_url": null, "description": null, "inclusions": {"starter": ["50 cups of Small Chops, consisting of: Puff-puff, Samosa, Spring rolls, Roasted chicken"], "main_meals": ["100 plates of F&F Jollof Rice and Fried Rice, with one chicken per plate", "50 plates of Semolina and Egusi, with one chicken or fish", "50 portions of Yam Porridge with vegetable sauce and one chicken or fish"], "desserts": ["100 mini bowls of Fruit Salad", "50 Banana Cakes", "50 Akrunch"]}, "id": "ff-fallback-3"}];
 
 /* Packages render instantly from the last saved copy (or the built-in package data) and refresh from Supabase in the background. */
 const FF_CACHE_KEY = "ff-packages-v1";
@@ -3188,8 +3194,8 @@ function ffName(n) {
   return m ? ["OWAMBE DELUXE", "OWAMBE PRESTIGE", "OWAMBE SUPREME"][Number(m[1]) - 1] : ffOw(n);
 }
 function ffSlug(n) { return String(n == null ? "" : n).toLowerCase().replace(/owambe/g, "owanbe").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); }
-function ffPct(p) { const v = Number(p && p.service_charge_percent); return p && p.service_charge_percent != null && isFinite(v) ? v : 10; }
-function ffPctOf(i) { return i && i.pct != null && isFinite(Number(i.pct)) ? Number(i.pct) : 10; }
+function ffPct(p) { return 0; }
+function ffPctOf(i) { return 0; }
 function ffBookNow(p) {
   const items = ffCartSnap.items;
   ffCartSet(items.some(i => i.name === p.name) ? items
@@ -3221,7 +3227,7 @@ function FFCartDrawer() {
   const snap = ffCartUse(), items = snap.items, open = snap.open;
   const [f, setF] = V.useState({ name: "", address: "", phone: "" });
   const set = k => e => setF(x => ({ ...x, [k]: e.target.value }));
-  const subtotal = items.reduce((n, i) => n + i.price * i.qty, 0), service = items.reduce((n, i) => n + Math.round(i.price * i.qty * ffPctOf(i) / 100), 0), total = subtotal + service;
+  const subtotal = items.reduce((n, i) => n + i.price * i.qty, 0), total = subtotal;
   const close = () => ffCartSet(ffCartSnap.items, false);
   V.useEffect(() => {
     if (!open) return;
@@ -3236,7 +3242,7 @@ function FFCartDrawer() {
     if (!items.length || !f.name.trim() || !f.address.trim() || !f.phone.trim()) return;
     const lines = items.map((i, n) => (n + 1) + ". " + i.name + (i.guests != null ? " (" + i.guests + " guests)" : "") + " x" + i.qty + (i.min ? " @ " + ffNaira(i.price) + " each" : "") + " - " + ffNaira(i.price * i.qty));
     const text = "Hello Feasts and Flavours, I\u2019d like to checkout the following order:\n\n" + lines.join("\n") +
-      "\n\nSubtotal: " + ffNaira(subtotal) + (service ? "\nService Charge: " + ffNaira(service) : "") + "\nTotal: " + ffNaira(total) + "\n(Logistics are location-based and not included.)\n\nName: " + f.name.trim() +
+      "\n\nSubtotal: " + ffNaira(subtotal) + "\nTotal: " + ffNaira(total) + "\n(Logistics are location-based and not included.)\n\nName: " + f.name.trim() +
       "\nAddress: " + f.address.trim() + "\nPhone: " + f.phone.trim();
     window.open("https://wa.me/" + tC + "?text=" + encodeURIComponent(text), "_blank", "noopener");
   };
@@ -3260,7 +3266,7 @@ function FFCartDrawer() {
           FFH("button", { type: "button", className: "ffk-rm", tabIndex: open ? 0 : -1, onClick: () => remove(i.name) }, "Remove")))
         : FFH("p", { className: "ffk-empty" }, "Your cart is empty. Add a package or meal to get started.")),
       items.length ? FFH("form", { className: "ffk-foot", onSubmit: checkout },
-        FFH("div", { className: "ffk-sum" }, FFH("div", { className: "ffk-line" }, FFH("span", null, "Subtotal"), FFH("span", null, ffNaira(subtotal))), service ? FFH("div", { className: "ffk-line" }, FFH("span", null, "Service Charge"), FFH("span", null, ffNaira(service))) : null, FFH("div", { className: "ffk-total ffk-grand" }, FFH("span", null, "Total"), FFH("strong", null, ffNaira(total)))),
+        FFH("div", { className: "ffk-sum" }, FFH("div", { className: "ffk-line" }, FFH("span", null, "Subtotal"), FFH("span", null, ffNaira(subtotal))), FFH("div", { className: "ffk-total ffk-grand" }, FFH("span", null, "Total"), FFH("strong", null, ffNaira(total)))),
         FFH("p", { className: "ffk-note" }, "Logistics are location-based and are not included. No payment is taken on this site."),
         FFH("div", { className: "ffc-field" }, FFH("label", { htmlFor: "ffk-name" }, "Name"), FFH("input", { id: "ffk-name", required: true, value: f.name, onChange: set("name"), autoComplete: "name", tabIndex: open ? 0 : -1 })),
         FFH("div", { className: "ffc-field" }, FFH("label", { htmlFor: "ffk-address" }, "Address"), FFH("input", { id: "ffk-address", required: true, value: f.address, onChange: set("address"), autoComplete: "street-address", tabIndex: open ? 0 : -1 })),
@@ -3469,7 +3475,7 @@ function ffCard(p, idx) {
       ffGuestInfo(p)),
     FFH("div", { className: "ffp-price-wrap" },
       FFH("p", { className: "ffp-price" }, ffPriceNode(p, p.price)),
-      FFH("p", { className: "ffp-price-note" }, "Package price, excluding service charge and logistics")),
+      FFH("p", { className: "ffp-price-note" }, "Package price, excluding logistics")),
     FFH(FFCardSlides, { p: p, idx: idx || 0 }),
     FFH("div", { className: "ffp-actions" },
       FFH(tR, { to: "/package/" + ffSlug(p.name), className: FF_BTN + " ffp-btn", "aria-label": "View details for " + p.name }, "View Details")));
@@ -3487,7 +3493,7 @@ function FFPackageDetail() {
   const inc = ffEffInc(p);
   const starter = Array.isArray(inc.starter) ? inc.starter : [];
   const alt = starter.filter(l => /^Option [A-Z]:/.test(String(l))).length > 1;
-  const pct = ffPct(p), price = Number(p.price) || 0, service = Math.round(price * pct / 100);
+  const price = Number(p.price) || 0;
   const secs = [["Starter", starter, alt], ["Main Meals", inc.main_meals], ["Desserts", inc.desserts]].filter(x => Array.isArray(x[1]) && x[1].length);
   return wrap(
     FFH("header", { className: "ffd-head" },
@@ -3498,20 +3504,18 @@ function FFPackageDetail() {
       FFH(FFGallery, { p: p, key: p.id || p.name }),
       FFH("div", { className: "ffd-summary" },
         FFH("p", { className: "ffp-price" }, ffPriceNode(p, price)),
-        FFH("p", { className: "ffp-price-note" }, "Package price, excluding service charge and logistics"),
+        FFH("p", { className: "ffp-price-note" }, "Package price, excluding logistics"),
         ffPkgDesc(p) ? FFH("p", { className: "ffd-desc" }, ffPkgDesc(p)) : null,
         FFH("ul", { className: "ffd-facts" },
           p.guest_capacity != null ? FFH("li", null, FFH("span", null, "Guests"), FFH("strong", null, p.guest_capacity)) : null,
-          FFH("li", null, FFH("span", null, "Service charge"), FFH("strong", null, pct + "%")),
           FFH("li", null, FFH("span", null, "Logistics"), FFH("strong", null, p.logistics || "Location-based"))))),
     secs.length ? FFH("div", { className: "ffd-incs" }, secs.map(x => FFH("div", { className: "ffd-card", key: x[0] }, ffInc(x[0], x[1], x[2], p.name)))) : null,
     FFH("div", { className: "ffd-charges ffp-charges" },
       FFH("h4", { className: "ffp-inc-title" }, "Additional charges"),
       FFH("dl", null,
         FFH("div", null, FFH("dt", null, "Package price"), FFH("dd", null, ffNaira(price))),
-        FFH("div", null, FFH("dt", null, "Service charge (" + pct + "%)"), FFH("dd", null, ffNaira(service))),
         FFH("div", null, FFH("dt", null, "Logistics"), FFH("dd", null, p.logistics || "Location-based"))),
-      FFH("p", { className: "ffp-excl" }, "Logistics are location-based and quoted separately. The service charge is added to your total in the cart.")),
+      FFH("p", { className: "ffp-excl" }, "Logistics are location-based and quoted separately.")),
     FFH("div", { className: "ffd-book" },
       FFH("button", { type: "button", className: FF_BTN + " ffd-bookbtn", onClick: () => ffBookNow(p) }, "BOOK NOW"),
       FFH(tR, { to: "/#packages", className: "ffd-back ffd-back-bottom" }, "\u2190 Back to all packages")));
@@ -3568,7 +3572,7 @@ function FFConsultation() {
 
 
 /* ===== Standard Meals + Premium Meals ===== */
-const FF_STD_PRICE = { "Starters": [3000, 2200], "Main Meals": [4500, 3900], "Desserts": [2500, 1900] };
+const FF_STD_PRICE = { "Starters": [3000, 2500], "Main Meals": [4500, 4000], "Desserts": [3000, 2500] };
 const FF_MEALS = [
   { slug: "pepper-soup-bread-dinner-rolls", legacy: "pepper-soup-agidi-dinner-rolls", g: "Starters", n: "Pepper Soup and Bread (Dinner Rolls)", img: "pepper-soup-bread" },
   { slug: "triple-fry-delight", g: "Starters", n: "F&F's Triple Fry Delight", img: "fries-tray" },
