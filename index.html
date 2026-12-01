@@ -2772,6 +2772,14 @@ ul.ffd-facts{border-radius:12px;overflow:hidden}
 /* ===== Launch prices, Standard & Premium meals ===== */
 .ffp-was{font-size:.5em;font-weight:500;text-decoration:line-through;opacity:.65;margin-right:.6rem;white-space:nowrap}
 #standard-meals,#premium-meals{scroll-margin-top:88px}
+
+/* ===== Package detail: additional information note ===== */
+.ffd-card.ffd-note{display:flex;align-items:flex-start;gap:.85rem;margin:0 0 1.25rem;padding:1rem 1.25rem !important;border-left:4px solid #D4AF77;color:#FFFFFF}
+.ffd-note-ic{flex:0 0 auto;margin-top:.12rem;color:#D4AF77}
+.ffd-note-txt{margin:0;font-size:.95rem;line-height:1.55;color:#FFFFFF;font-family:inherit}
+@media(max-width:480px){.ffd-card.ffd-note{gap:.7rem;padding:.9rem 1rem !important}.ffd-note-txt{font-size:.9rem}}
+@media(min-width:768px){.ffd-note-txt{font-size:1rem}}
+
 /* ===== Discount emphasis ===== */
 .ffp-was{font-size:.46em;font-weight:500;opacity:.7;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#C0392B}
 .ffp-price>span:not(.fft-from){font-size:1.12em;font-weight:800;color:#D4AF77;letter-spacing:-.01em;text-shadow:0 0 18px rgba(212,175,119,.28)}
@@ -3206,7 +3214,7 @@ function ffAddMeal(name, price, qty) {
   ffCartSet(ex ? items.map(i => i.name === name ? { ...i, qty: i.qty + q } : i)
     : [...items, { name, price, guests: null, pct: 0, qty: q, min: FF_MIN }], true);
 }
-const FF_MIN = 50;
+const FF_MIN = 25;
 function ffAddToCart(p) {
   const items = ffCartSnap.items, ex = items.find(i => i.name === p.name);
   ffCartSet(ex ? items.map(i => i.name === p.name ? { ...i, qty: i.qty + 1 } : i)
@@ -3510,6 +3518,10 @@ function FFPackageDetail() {
           p.guest_capacity != null ? FFH("li", null, FFH("span", null, "Guests"), FFH("strong", null, p.guest_capacity)) : null,
           FFH("li", null, FFH("span", null, "Logistics"), FFH("strong", null, p.logistics || "Location-based"))))),
     secs.length ? FFH("div", { className: "ffd-incs" }, secs.map(x => FFH("div", { className: "ffd-card", key: x[0] }, ffInc(x[0], x[1], x[2], p.name)))) : null,
+    FFH("aside", { className: "ffd-card ffd-note", "aria-label": "Additional information" },
+      FFH("svg", { className: "ffd-note-ic", xmlns: "http://www.w3.org/2000/svg", width: 22, height: 22, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" },
+        FFH("circle", { cx: 12, cy: 12, r: 10 }), FFH("path", { d: "M12 16v-4" }), FFH("path", { d: "M12 8h.01" })),
+      FFH("p", { className: "ffd-note-txt" }, "Alternatively, you can substitute either dessert or starter with additional protein and food portion in your main meal")),
     FFH("div", { className: "ffd-charges ffp-charges" },
       FFH("h4", { className: "ffp-inc-title" }, "Additional charges"),
       FFH("dl", null,
