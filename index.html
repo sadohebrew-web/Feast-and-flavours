@@ -3100,6 +3100,56 @@ header .ffh-tog{display:flex !important;flex:none}
   .ffbn-heroslide .ffh-grid{min-height:calc(min(100cqw,1920px,max(600px,(100svh - 82px) * 2)) / 2)}
 }
 @media (prefers-reduced-motion:reduce){.ffbn-dot span,.ffbn-arrow,.ffbn .ffbn-cta,.ffbn-root.ffbn-hanim{transition:none}}
+
+/* ===== Portrait presentation of the two promo banners (phones + tablets held upright) =====
+   The SAME banner image is shown as five un-stretched windows (headline, food, price, etc.) stacked
+   top to bottom, so the slide is tall like the hero. Desktop / landscape keeps the original 2:1 banner. */
+.ffbn-pt{display:none}
+@media (orientation:portrait) and (max-width:1366px){
+  .ffbn-bnslide[data-banner="amala-red"]{background:#d80202}
+  /* the red banner's own background is shaded darker toward its edges; "lighten" lets the text windows melt into the flat red stage with no visible boxes */
+  .ffbn-bnslide[data-banner="amala-red"] .ffbn-t-sub,.ffbn-bnslide[data-banner="amala-red"] .ffbn-t-head,.ffbn-bnslide[data-banner="amala-red"] .ffbn-t-price,.ffbn-bnslide[data-banner="amala-red"] .ffbn-t-fine{mix-blend-mode:lighten}
+  .ffbn-bnslide[data-banner="amala-dark"]{background:#000}
+  .ffbn-bnslide .ffbn-bg,.ffbn-bnslide .ffbn-box picture{display:none}
+  .ffbn-bnslide .ffbn-box{
+    --wc:100cqw;
+    --u:calc(var(--wc) / 100);
+    width:var(--wc);max-width:100%;aspect-ratio:auto;height:auto;margin:0 auto;
+    display:flex;flex-direction:column;align-items:center;
+    padding:calc(var(--u) * 2.5) 0 3.4rem;box-sizing:content-box}
+  .ffbn-pt{display:flex;flex-direction:column;align-items:center;width:100%;pointer-events:none;user-select:none;-webkit-user-select:none}
+  .ffbn-tile{position:relative;flex:none;width:calc(var(--u) * var(--tw));aspect-ratio:var(--sw) / var(--sh);overflow:hidden;
+    --mx:linear-gradient(to right,transparent 0,#000 var(--fl),#000 calc(100% - var(--fr)),transparent 100%);
+    --my:linear-gradient(to bottom,transparent 0,#000 var(--ft),#000 calc(100% - var(--fb)),transparent 100%);
+    -webkit-mask-image:var(--mx),var(--my);mask-image:var(--mx),var(--my);
+    -webkit-mask-composite:source-in;mask-composite:intersect}
+  .ffbn-tile img{position:absolute;display:block;max-width:none;height:auto;width:calc(2000 / var(--sw) * 100%);
+    left:calc(var(--sx) / var(--sw) * -100%);top:calc(var(--sy) / var(--sh) * -100%);
+    -webkit-user-drag:none;user-select:none;pointer-events:none}
+  /* hides the red banner's dark top-left corner above the bowl (plain background only) */
+  .ffbn-bnslide[data-banner="amala-red"] .ffbn-t-food::after{content:"";position:absolute;left:0;top:0;width:28%;height:13%;pointer-events:none;
+    background:linear-gradient(to bottom,#d80202 0,#d80202 40%,rgba(216,2,2,0) 100%);
+    -webkit-mask-image:linear-gradient(to right,#000 55%,transparent 100%);mask-image:linear-gradient(to right,#000 55%,transparent 100%)}
+  .ffbn-t-sub{--tw:90}
+  .ffbn-t-head{--tw:94;margin-top:calc(var(--u) * .4)}
+  .ffbn-t-food{--tw:100;margin-top:calc(var(--u) * -3)}
+  .ffbn-t-price{--tw:80;margin-top:calc(var(--u) * 1)}
+  .ffbn-t-fine{--tw:74;margin-top:calc(var(--u) * .8)}
+  .ffbn .ffbn-box .ffbn-cta{position:relative;left:auto;bottom:auto;margin-top:calc(var(--u) * 3);
+    width:calc(var(--u) * 80);max-width:22rem;min-height:3rem;font-size:.9rem;justify-content:center}
+}
+/* tablets held upright (600px and wider): headline on top, food beside the price block, button below */
+@media (orientation:portrait) and (min-width:600px) and (max-width:1366px){
+  .ffbn-bnslide .ffbn-box{
+    padding:calc(var(--u) * 3) 0 3.6rem}
+  .ffbn-pt{display:grid;grid-template-columns:56fr 44fr;grid-template-areas:"sub sub" "head head" "food price" "food fine";align-items:center;justify-items:center}
+  .ffbn-t-sub{grid-area:sub;--tw:62}
+  .ffbn-t-head{grid-area:head;--tw:70;margin-top:calc(var(--u) * .6)}
+  .ffbn-t-food{grid-area:food;--tw:56;margin-top:calc(var(--u) * -2.5);align-self:start}
+  .ffbn-t-price{grid-area:price;--tw:38;margin-top:calc(var(--u) * 6);align-self:end}
+  .ffbn-t-fine{grid-area:fine;--tw:34;margin-top:calc(var(--u) * 1.2);align-self:start}
+  .ffbn .ffbn-box .ffbn-cta{margin-top:calc(var(--u) * 2);width:calc(var(--u) * 48);max-width:24rem;font-size:.95rem}
+}
 </style>
 <meta name="theme-color" content="#6B1220">
 <link rel=icon type=image/svg+xml
@@ -3807,6 +3857,21 @@ const FF_BN_SLIDES = [
   { id: "amala-red", img: FF_BN_IMGS.a, alt: "Amala On-The-Spot: amala with fresh fish and assorted meat in a Feasts and Flavours wooden bowl, N6500, 40% off. Offer valid for event bookings completed before 31st January, 2027." },
   { id: "amala-dark", img: FF_BN_IMGS.b, alt: "Amala On-The-Spot: steaming amala with fresh fish and assorted meat, N6500, 40% off. Offer valid for event bookings completed before 31st January, 2027." }
 ];
+/* portrait windows into the SAME banner image (source pixels of the 2000x1000 image); f = soft-edge in source px [left,right,top,bottom] */
+const FF_BN_TILES = [
+  { k: "sub",   x: 50,   y: 72,  w: 895,  h: 56,  f: [18, 18, 6, 6] },
+  { k: "head",  x: 1020, y: 78,  w: 980,  h: 414, f: [14, 24, 22, 26] },
+  { k: "food",  x: 0,    y: 118, w: 1180, h: 882, f: [0, 30, 52, 0], cut: [1030, 540] },
+  { k: "price", x: 1214, y: 548, w: 691,  h: 200, f: [18, 18, 16, 16] },
+  { k: "fine",  x: 1262, y: 820, w: 646,  h: 95,  f: [18, 18, 14, 14] }
+];
+const ffBnPct = (v, t) => (v / t * 100).toFixed(3) + "%";
+function ffBnTile(t, src) {
+  const st = { "--sx": t.x, "--sy": t.y, "--sw": t.w, "--sh": t.h, "--fl": ffBnPct(t.f[0], t.w), "--fr": ffBnPct(t.f[1], t.w), "--ft": ffBnPct(t.f[2], t.h), "--fb": ffBnPct(t.f[3], t.h) };
+  if (t.cut) { const cx = ((t.cut[0] - t.x) / t.w * 100).toFixed(3) + "%", cy = ((t.cut[1] - t.y) / t.h * 100).toFixed(3) + "%"; st.clipPath = "polygon(0 0," + cx + " 0," + cx + " " + cy + ",100% " + cy + ",100% 100%,0 100%)"; }
+  return FFH("div", { key: t.k, className: "ffbn-tile ffbn-t-" + t.k, style: st, "aria-hidden": "true" },
+    FFH("img", { src: src, alt: "", decoding: "async", draggable: false }));
+}
 const FF_AMALA = { name: "Amala On-The-Spot (Fresh Fish & Assorted Meat)", price: 6500, min: 50 };
 function ffAddAmala() {
   const items = ffCartSnap.items, ex = items.find(i => i.name === FF_AMALA.name);
@@ -3952,12 +4017,13 @@ function FFHomeSlider() {
   return FFH("div", { id: "home-slideshow", className: "ffbn" },
     FFH("div", { className: "ffbn-root", ref: rootRef, tabIndex: 0, role: "region", "aria-roledescription": "carousel", "aria-label": "Featured offers. Use the left and right arrow keys to change slide." },
       FFH("div", { className: "ffbn-vp", ref: vpRef },
-        FF_BN_SLIDES.map((s, i) => FFH("div", { className: "ffbn-slide ffbn-bnslide", key: s.id, role: "group", "aria-roledescription": "slide", "aria-label": (i + 1) + " of " + total },
+        FF_BN_SLIDES.map((s, i) => FFH("div", { className: "ffbn-slide ffbn-bnslide", key: s.id, "data-banner": s.id, role: "group", "aria-roledescription": "slide", "aria-label": (i + 1) + " of " + total },
           FFH("img", { className: "ffbn-bg", src: s.img.sm, alt: "", "aria-hidden": "true", decoding: "async", draggable: false }),
           FFH("div", { className: "ffbn-box" },
             FFH("picture", null,
               FFH("source", { media: "(max-width: 700px)", srcSet: s.img.sm }),
               FFH("img", { className: "ffbn-img", src: s.img.lg, alt: s.alt, width: 2000, height: 1000, loading: "eager", decoding: "async", fetchPriority: i === 0 ? "high" : "auto", draggable: false })),
+            FFH("div", { className: "ffbn-pt", role: "img", "aria-label": s.alt }, FF_BN_TILES.map(t => ffBnTile(t, s.img.lg))),
             FFH("button", { type: "button", className: FF_BTN + " ffbn-cta", "aria-label": "Add 50 plates of Amala On-The-Spot to cart", onClick: ffAddAmala }, ffCartIcon(16), FFH("span", null, "Add to Cart"))))),
         FFH("div", { className: "ffbn-slide ffbn-heroslide", role: "group", "aria-roledescription": "slide", "aria-label": total + " of " + total }, FFH(eA, null))),
       FFH("button", { type: "button", className: "ffbn-arrow ffbn-prev", "aria-label": "Previous slide", onClick: () => api.current && api.current.step(-1) }, chev("M15 5l-7 7 7 7")),
