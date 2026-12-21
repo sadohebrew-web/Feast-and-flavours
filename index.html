@@ -3687,7 +3687,9 @@ const FF_MEALS = [
   { slug: "fruit-salad", g: "Desserts", n: "Fruit Salad (Grapes, Watermelon, Kiwi, etc.)", img: "fruit-salad" }
 ];
 const FF_PREMIUM = ["Amala-on-the-spot", "Signature Basmati Coconut Fried Rice", "Loaded Native Rice", "Pounded Yam & Choice Soup", "Soups (Edikaikong, Ogbono, Onugbu)", "Seafood Okra", "Request Tailored Menu"];
-function ffMealPrice(m) { const c = FF_STD_PRICE[m.g]; return { orig: c[0], price: c[1] }; }
+/* Current selling price overrides for individual meals (the crossed-out original price still comes from FF_STD_PRICE). */
+const FF_MEAL_NOW = { "triple-fry-delight": 2000, "puff-puff-skewered-beef": 2000, "fruit-salad": 2000 };
+function ffMealPrice(m) { const c = FF_STD_PRICE[m.g]; return { orig: c[0], price: FF_MEAL_NOW[m.slug] != null ? FF_MEAL_NOW[m.slug] : c[1] }; }
 function ffMealPriceNode(m, cls) { const c = ffMealPrice(m); return FFH("p", { className: "ffm-price" + (cls ? " " + cls : "") },
   FFH("s", { className: "ffm-was", "aria-label": "Original price " + ffNaira(c.orig) }, ffNaira(c.orig)), FFH("span", { className: "ffm-now" }, ffNaira(c.price))); }
 function FFStandardMeals() {
